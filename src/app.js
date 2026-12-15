@@ -117,8 +117,14 @@ const SILHOUETTE = {
   suv: 'M8 52 L10 34 L30 22 L94 22 L106 34 L112 38 L112 52 Z',
   egyteru: 'M8 52 L10 34 L34 18 L96 18 L108 36 L112 52 Z',
 };
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
 function picture(m) {
-  if (m.kep) return `<img src="public/img/${m.kep}" alt="${m.marka} ${m.modell}" loading="lazy" width="800" height="450">`;
+  if (m.kep) {
+    const f = m.kepForras;
+    const credit = f ? `<a class="credit" href="${esc(f.url)}" target="_blank" rel="noopener">Fotó: ${esc(f.szerzo)} · ${esc(f.licenc)}</a>` : '';
+    return `<img src="public/img/${m.kep}" alt="${m.marka} ${m.modell}" loading="lazy" width="800" height="450">${credit}`;
+  }
   const d = SILHOUETTE[m.karosszeria] || SILHOUETTE.ferdehatu;
   return `<svg viewBox="0 0 120 64" role="img" aria-label="${m.karosszeria}"><path d="${d}" fill="currentColor"/>` +
     `<circle cx="32" cy="52" r="8" fill="currentColor" stroke="var(--card)" stroke-width="3"/>` +
